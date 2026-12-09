@@ -1,0 +1,30 @@
+// gradle-testcontainers-api-version.gradle
+//
+// O que faz: força a versão da API do Docker usada pelo docker-java dentro da JVM
+// de teste do Gradle, injetando `-Dapi.version=1.40` em toda task do tipo Test.
+//
+// Para que serve: destravar testes com Testcontainers que falham com
+//   "Could not find a valid Docker environment"
+// cuja causa real (só visível no XML de build/test-results/) é
+//   "client version 1.32 is too old. Minimum supported API version is 1.40".
+// O docker-java que vem no Testcontainers negocia API 1.32 e o Docker Engine
+// moderno recusa. `DOCKER_API_VERSION` no shell NAO resolve — verificado em
+// 26/08/2026: a variável de ambiente não chega ao docker-java.
+// A system property na JVM de teste resolve.
+//
+// Como se usa (não altera nada no repositório):
+//   ./gradlew -I ~/.claude/tools/gradle-testcontainers-api-version.gradle :IntegrationTest:integrationTest
+//
+// Verificado em 26/08/2026 num repo real: sem o init script, 48/48 falham;
+// com ele, 53/53 passam. Dá para resolver dentro do próprio build.gradle.kts
+// (`systemProperty("api.version", dockerApiVersion)`); este arquivo é o
+// equivalente externo, para usar sem tocar no build do repo.
+//
+// Busque por: testcontainers, docker environment, api version, 1.32 too old,
+// integration test não roda, gradle init script docker.
+
+allprojects {
+    tasks.withType(Test).configureEach {
+        systemProperty 'api.version', '1.40'
+    }
+}

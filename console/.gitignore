@@ -1,0 +1,27 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+
+# Dados pessoais e histórico de conversas: nunca entram no repositório.
+# O console guarda tudo isso em ~/.agent-console; estas linhas cobrem cópias que
+# venham parar aqui por engano. A publicação pelos Ajustes recusa os mesmos caminhos.
+*.jsonl
+*.db
+*.db-shm
+*.db-wal
+.agent-console/
+sessions/
+uploads/
+avatars/
+pages/
+triagem/
+backups/
+models/
+perfil.json
+config.json
+notices.json
+estado.json
+autonomos.json
+.env
+.env.*

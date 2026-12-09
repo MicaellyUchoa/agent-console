@@ -1,0 +1,12 @@
+# Regenerável a partir do package-lock.json, e 99,7% do peso do pacote: 770 MB
+# de node_modules contra 2 MB de fonte. O `install.sh` roda o `npm install`, então
+# quem instala recebe as mesmas versões — o lock é que garante isso, não a pasta.
+node_modules/
+
+# Saída de build. O console roda do fonte (tsx e vite), o servidor não serve o
+# `web/dist`, e um dist versionado envelhece em silêncio em relação ao código.
+dist/
+*.tsbuildinfo
+
+*.log
+.DS_Store
