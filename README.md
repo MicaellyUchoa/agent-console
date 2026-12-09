@@ -35,7 +35,7 @@ O kit vive em [MicaellyUchoa/agent-console](https://github.com/MicaellyUchoa/age
 e quem quiser usar clona:
 
 ```bash
-git clone git@github.com:MicaellyUchoa/agent-console.git
+gh repo clone MicaellyUchoa/agent-console   # ou: git clone https://github.com/MicaellyUchoa/agent-console.git
 ```
 
 O clone traz o fonte e nada mais: `node_modules`, `console/dist`, o
